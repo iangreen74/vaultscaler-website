@@ -1,10 +1,10 @@
 // Route: / — VaultScaler, the company behind thoughtfully designed software. Takes is the
-// featured (and so far only) product. No consultancy offers; no claims beyond what has shipped.
+// featured product. Transmission is a founder project in development, not a release announcement.
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
-import { SITE, TAKES } from "@/lib/site";
+import { SITE, TAKES, TRANSMISSION } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "VaultScaler — thoughtfully designed software",
@@ -64,6 +64,28 @@ export default function Home() {
                 sizes="(min-width: 768px) 60vw, 100vw"
                 priority
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="transmission" aria-labelledby="transmission-title" className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 scroll-mt-24">
+        <div className="rounded-2xl border border-line bg-ink-800 p-8 md:p-12">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+            <div>
+              <p className="text-sm tracking-[0.16em] uppercase text-muted">Founder project · {TRANSMISSION.status}</p>
+              <h2 id="transmission-title" className="mt-5 font-display text-3xl md:text-4xl text-bone">{TRANSMISSION.name}</h2>
+              <p className="mt-4 text-lg text-bone leading-relaxed">Cinematic horror. Escape-room puzzles. The city outside.</p>
+            </div>
+            <div>
+              <p className="text-lg text-muted leading-relaxed">
+                A game in development by VaultScaler founder Ian Green, bringing escape-room puzzles and real-world city
+                interaction into a cinematic horror experience. It begins in Las Vegas.
+              </p>
+              <a href={TRANSMISSION.url} className="mt-7 inline-block rounded-full border border-bone px-5 py-2.5 text-base text-bone hover:bg-bone hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone">
+                Explore Transmission
+              </a>
+              <p className="mt-3 text-sm text-muted">transmissionlv.com</p>
             </div>
           </div>
         </div>

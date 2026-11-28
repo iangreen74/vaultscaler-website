@@ -17,6 +17,7 @@ export default function SiteFooter() {
 
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm" aria-label="Footer">
             <Link href="/takes/" className="text-muted hover:text-bone transition-colors">Takes</Link>
+            <Link href="/#transmission" className="text-muted hover:text-bone transition-colors">Transmission</Link>
             <Link href="/takes/release-notes/" className="text-muted hover:text-bone transition-colors">Release notes</Link>
             <Link href="/takes/support/" className="text-muted hover:text-bone transition-colors">Support</Link>
             <Link href="/takes/privacy/" className="text-muted hover:text-bone transition-colors">Takes privacy</Link>
