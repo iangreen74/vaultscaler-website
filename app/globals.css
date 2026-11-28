@@ -27,8 +27,13 @@ body {
 }
 
 ::selection {
-  background: #d43f31;
+  background: #a8c3e8;
   color: #0a0a0b;
+}
+
+:focus-visible {
+  outline: 2px solid #a8c3e8;
+  outline-offset: 4px;
 }
 
 /* A single soft spotlight — a work on a wall, lights down. Nothing literal. */
@@ -41,7 +46,7 @@ body {
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   color: #9b9a93;
 }
 
@@ -78,3 +83,283 @@ body {
 .takes-page a:hover { text-decoration-thickness: 2px; }
 .takes-page ::selection { background: #7a6f5a; color: #f4f1ea; }
 .takes-page :focus-visible { outline: 2px solid #141311; outline-offset: 3px; border-radius: 2px; }
+
+/* Studio pages: typography and static architectural geometry, not game artwork. */
+.studio-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4.5vw, 4rem);
+}
+
+.studio-wordmark {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #ece9e3;
+}
+
+.studio-home {
+  position: relative;
+  overflow: hidden;
+  background: #090a0d;
+}
+
+.studio-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.7' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.studio-home > section {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-kicker {
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: #aeb0b7;
+}
+
+.studio-hero {
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(5rem, 10vw, 9rem) 3.5rem;
+}
+
+.studio-hero > .studio-container {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-hero-title {
+  margin-top: 1.75rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2rem, 8.4vw, 7rem);
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #e7e8eb;
+}
+
+.studio-hero-copy {
+  max-width: 34rem;
+  margin-top: 2.75rem;
+}
+
+.studio-hero-format {
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.5;
+  color: #ece9e3;
+}
+
+.studio-hero-description {
+  max-width: 30rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #acadb4;
+}
+
+.studio-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.studio-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #a8c3e8;
+  border-radius: 2px;
+  background: #a8c3e8;
+  color: #0b111b;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.studio-button:hover {
+  background: #c2d6f0;
+  border-color: #c2d6f0;
+}
+
+.studio-game-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 6rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #2b2d33;
+}
+
+.studio-game-facts dt {
+  color: #aeb0b7;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.studio-game-facts dd {
+  margin-top: 0.5rem;
+  color: #e7e8eb;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.studio-geometry {
+  position: absolute;
+  z-index: 0;
+  top: 2.5rem;
+  right: max(1.5rem, calc((100vw - 76rem) / 2));
+  width: min(41vw, 31rem);
+  height: 34rem;
+  pointer-events: none;
+}
+
+.studio-geometry-frame {
+  position: absolute;
+  inset: 2rem 3.5rem 3rem;
+  border: 1px solid #373b44;
+  background: linear-gradient(105deg, #0d0f14 0%, #07080b 78%);
+  box-shadow: 1.4rem 1.1rem 0 #0d0f13, 1.4rem 1.1rem 0 1px #22262e;
+  transform: skewY(-8deg);
+}
+
+.studio-geometry-light {
+  position: absolute;
+  top: 4rem;
+  right: 4.5rem;
+  width: 2px;
+  height: 25rem;
+  background: #95b4de;
+  box-shadow: 0 0 24px 3px #739bd94d, -18px 0 70px 15px #5585c51c;
+  transform: skewY(-8deg);
+}
+
+.studio-geometry-floor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28rem;
+  max-width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #786754 60%, transparent);
+  transform: rotate(-12deg);
+}
+
+.studio-section {
+  border-top: 1px solid #2b2d33;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.studio-introduction,
+.studio-principle {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem;
+}
+
+.studio-section-title {
+  margin-top: 1.5rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.5rem, 4.3vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #ece9e3;
+}
+
+.studio-about-copy {
+  padding-top: 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: #b4b5bb;
+}
+
+.studio-about-copy p + p {
+  margin-top: 1.5rem;
+}
+
+.studio-principle {
+  margin-top: 4.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid #2b2d33;
+}
+
+.studio-principle h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #c2ac97;
+}
+
+.studio-principle p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #acadb4;
+}
+
+.studio-principle p + p {
+  margin-top: 0.75rem;
+}
+
+.studio-contact {
+  padding-block: 4rem;
+  border-top: 1px solid #2b2d33;
+}
+
+.studio-contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.studio-email {
+  color: #e7e8eb;
+  font-size: clamp(1.125rem, 2.3vw, 1.75rem);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.studio-email:hover {
+  color: #a8c3e8;
+}
+
+@media (max-width: 767px) {
+  .studio-hero { padding-block: 4.5rem 3rem; }
+  .studio-hero-copy { margin-top: 2rem; }
+  .studio-geometry { top: 5.5rem; right: -8rem; width: 25rem; height: 29rem; opacity: 0.25; }
+  .studio-game-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; margin-top: 3.5rem; }
+  .studio-introduction, .studio-principle { grid-template-columns: 1fr; gap: 2rem; }
+  .studio-principle { margin-top: 3rem; }
+  .studio-contact-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-button { transition: none; }
+}
+
+@media print {
+  .studio-home::before, .studio-geometry { display: none; }
+}

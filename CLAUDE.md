@@ -63,21 +63,41 @@ All agents follow these principles:
 - Optimize for long-term trust over short-term wins
 
 ## Messaging
-> Positioning (September 2026 transition): **VaultScaler makes thoughtfully designed software.**
-> Takes — "A writing workspace built around speaking." — is the featured product (/takes). The
-> consultancy offers (Exposure Assessment, services) are retired: their routes show a noindex
-> notice and are out of navigation and the sitemap. Voice: plain, declarative, unhurried, no hype.
-> Design: the dark, restrained site frame; Takes pages use the app's own ivory paper and Newsreader.
-> Transmission is a founder project in development, featured on the homepage and linked to
-> `https://transmissionlv.com`. Describe the game as in development by Ian Green; do not
-> imply a release date, current availability, or a decided publishing relationship.
-> Never claim: pricing, testimonials, customer numbers, hands-free use, flawless transcription,
-> zero data loss, or Windows/Linux availability. No download link until a signed, notarized release
-> has been verified (lib/site.ts, TAKES.downloadAvailable). Screenshots: synthetic writing only.
 
-Strategy and positioning are owned by the canonical VaultScaler doc set — *Project
-Instructions*, *Handover*, *Hyperlocal Doctrine*, *What VaultScaler Is*, *How We Decide*.
-Treat those as the source of truth; this file stays operational, not strategic.
+**Current positioning: VaultScaler is an independent game studio founded by Ian Green.**
+Transmission is its first game and leads the homepage. It is a single-player,
+third-person horror shooter in development for PC, for adults 18+. Ian creates and
+directs the game, writes the accompanying serialized novel and composes its music.
+
+Ian's November 28, 2026 public website brief and his current explicit direction take
+precedence for website messaging over earlier strategy documents or agent notes.
+Do not restore the retired consultancy, software-company or edge-CV positioning.
+
+Voice: short, plain, measured. Design: quiet near-black and greys, readable type,
+static grain, one blue and one restrained warm accent. Use only game images supplied
+by Ian. Do not imply handmade asset production, a cast, a crew or a large team.
+Do not publish production-tool details, an unconfirmed studio location, story
+spoilers, private development information or unapproved links. "Adults 18+" is an
+audience statement, not a formal content rating. Keep novel/store links, release
+availability and platform claims within explicit public approval.
+
+### Preserved Takes pages
+
+Takes is no longer the studio's homepage feature or a main navigation item. Preserve
+its product, support, privacy and release-notes routes and footer support link.
+The following restrictions apply to **Takes**, not Transmission: never claim pricing,
+testimonials, customer numbers, hands-free use, flawless transcription, zero data
+loss, or Windows/Linux availability. No download link until a signed, notarized
+release has been verified (`lib/site.ts`, `TAKES.downloadAvailable`). Takes screenshots
+use synthetic writing only. Preserve its ivory paper and Newsreader presentation.
+
+### Separate workstreams
+
+Transmission's website is maintained elsewhere. Do not modify its repository,
+website, hosting, DNS, certificates or any other resources. The approved public link
+is `https://transmissionlv.com`. VaultScaler's current TLS/deployment repair belongs
+to Ian's separate local Codex session; content work must not make competing changes
+to deployment scripts, workflows or infrastructure.
 
 ## Build & Development Commands
 
@@ -109,9 +129,9 @@ snapshot, and public-content checks still run during deployment. Do not weaken t
 **Next.js 16 static site** using App Router with `output: 'export'` for S3/CloudFront hosting.
 
 ### Key Configuration Files
-- `lib/site.ts` - Central site config (name, URL, launch date, SEO keywords)
+- `lib/site.ts` - Approved studio/game facts, contact details, metadata and Takes safeguards
 - `next.config.js` - Static export, trailing slashes, unoptimized images
-- `tailwind.config.ts` - Custom accent color (#0071e3), content paths
+- `tailwind.config.ts` - Shared dark/paper tokens and content paths
 
 ### Page Structure
 Each page in `app/*/page.tsx` contains:
@@ -127,12 +147,14 @@ Root layout (`app/layout.tsx`) provides:
 - `app/robots.ts` - Crawler directives
 - `app/sitemap.ts` - Dynamic XML sitemap generation
 - `components/JsonLd.tsx` - Structured data helper component
-- Team and Docs pages are set to noindex
+- Retired consultancy pages are set to noindex
 
 ### Styling
-Brand tokens live in `tailwind.config.ts` (primary blues `primary-1..4`, mint pop `pop-light`/
-`pop-dark`, grey scale). Light, clean aesthetic:
-- Custom accent color via `tailwind.config.ts`
-- Mobile-first responsive (sm/md/lg breakpoints)
-- Rounded cards (`rounded-2xl`), generous whitespace
 
+The studio uses near-black grounds, off-white type, static grain and abstract
+architectural geometry. `app/globals.css` contains the studio layout and its blue
+and warm accents. Shared dark and Takes paper tokens remain in `tailwind.config.ts`.
+
+- Mobile-first responsive layouts with readable text and visible keyboard focus
+- No flashing, decorative motion or generated game imagery
+- Preserve Takes' existing paper theme and its scoped typography/accessibility styles

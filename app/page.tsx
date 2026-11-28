@@ -1,112 +1,126 @@
-// Route: / — VaultScaler, the company behind thoughtfully designed software. Takes is the
-// featured product. Transmission is a founder project in development, not a release announcement.
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
-import { SITE, TAKES, TRANSMISSION } from "@/lib/site";
+import { SITE, TRANSMISSION } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "VaultScaler — thoughtfully designed software",
+  title: SITE.title,
   description: SITE.description,
   alternates: { canonical: SITE.url },
-  openGraph: { title: "VaultScaler — thoughtfully designed software", description: SITE.description, url: SITE.url, type: "website", images: ["/takes/writing.jpg"] },
-  twitter: { card: "summary_large_image", title: "VaultScaler — thoughtfully designed software", description: SITE.description, images: ["/takes/writing.jpg"] },
+  openGraph: {
+    title: SITE.title,
+    description: SITE.description,
+    url: SITE.url,
+    type: "website",
+    images: [],
+  },
+  twitter: { card: "summary", title: SITE.title, description: SITE.description, images: [] },
 };
 
-const PRINCIPLES = [
-  { lead: "Made with care.", body: "Small, finished pieces of software that do one thing properly, with nothing added to fill a feature list." },
-  { lead: "Your work stays yours.", body: "What you make lives on your own computer, in files you can open without us. Nothing is sent anywhere it doesn’t need to go." },
-  { lead: "Honest about limits.", body: "We say what a product does, what it doesn’t, and where it can go wrong — before you rely on it." },
+const GAME_FACTS = [
+  { label: "Status", value: TRANSMISSION.status },
+  { label: "Format", value: "Single-player" },
+  { label: "Platform", value: "PC" },
+  { label: "Audience", value: "Adults 18+" },
 ];
 
 export default function Home() {
-  const webLD = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: `${SITE.url}/` };
+  const websiteLD = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  };
+  const gameLD = {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: TRANSMISSION.name,
+    url: TRANSMISSION.url,
+    description: TRANSMISSION.description,
+    gamePlatform: "PC",
+    playMode: "SinglePlayer",
+    genre: ["Horror", "Shooter"],
+    creativeWorkStatus: TRANSMISSION.status,
+    audience: { "@type": "Audience", audienceType: "Adults 18+" },
+    creator: { "@type": "Person", name: "Ian Green" },
+  };
+
   return (
-    <>
-      <JsonLd data={webLD} />
-      <section className="spotlight">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-20 md:pt-28 pb-16">
-          <p className="eyebrow">VaultScaler · {SITE.location}</p>
-          <h1 className="mt-6 font-display font-light text-[2.5rem] md:text-[4rem] leading-[1.05] text-bone max-w-4xl">
-            Thoughtfully designed software.
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
-            VaultScaler makes a small number of carefully made tools. The first is Takes, a writing workspace built around speaking.
-          </p>
-        </div>
-      </section>
+    <div className="studio-home">
+      <JsonLd data={websiteLD} />
+      <JsonLd data={gameLD} />
 
-      <section aria-labelledby="takes" className="max-w-6xl mx-auto px-5 sm:px-8 pb-20">
-        <div className="rounded-2xl bg-paper text-paper-ink font-takes overflow-hidden">
-          <div className="grid md:grid-cols-[1fr_1.35fr] gap-0">
-            <div className="p-8 md:p-12 flex flex-col">
-              <p className="text-[14px] tracking-[0.18em] uppercase text-paper-soft">Takes</p>
-              <h2 id="takes" className="mt-4 text-[2rem] md:text-[2.4rem] leading-[1.12] font-normal">{TAKES.headline}</h2>
-              <p className="mt-5 text-[1.15rem] leading-relaxed text-paper-soft">
-                Speak a thought and keep it as a take — the words and the recording. Arrange your takes into a manuscript, and return
-                to your work where you left it. Transcription happens on your Mac.
-              </p>
-              <p className="mt-5 text-[1rem] italic text-paper-soft">{TAKES.previewStatus}</p>
-              <p className="mt-8">
-                <Link href="/takes/" className="inline-block rounded-full border border-paper-ink px-5 py-2 text-[1.05rem] text-paper-ink hover:bg-paper-ink hover:text-paper transition-colors">
-                  About Takes →
-                </Link>
-              </p>
-            </div>
-            <div className="md:pt-10 md:pl-0 px-6 pb-6 md:pb-0">
-              <Image
-                src="/takes/writing.jpg"
-                alt="The Takes window: spoken takes on the left, the manuscript being arranged on the right."
-                width={1600}
-                height={974}
-                className="w-full h-auto rounded-t-lg md:rounded-tr-none md:rounded-tl-lg border border-paper-rule"
-                sizes="(min-width: 768px) 60vw, 100vw"
-                priority
-              />
+      <section id="transmission" aria-labelledby="transmission-title" className="studio-hero scroll-mt-20">
+        <div className="studio-geometry" aria-hidden="true">
+          <div className="studio-geometry-frame" />
+          <div className="studio-geometry-light" />
+          <div className="studio-geometry-floor" />
+        </div>
+        <div className="studio-container">
+          <p className="studio-kicker">VaultScaler · Independent game studio</p>
+          <h1 id="transmission-title" className="studio-hero-title">Transmission</h1>
+          <div className="studio-hero-copy">
+            <p className="studio-hero-format">A third-person horror shooter.</p>
+            <p className="studio-hero-description">
+              Physical puzzles, uncanny things and absurd splatter.
+              The story begins in present-day Las Vegas.
+            </p>
+            <div className="studio-hero-actions">
+              <a href={TRANSMISSION.url} className="studio-button">Visit Transmission</a>
+              <span className="text-sm text-muted">The game’s own site · 18+</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="transmission" aria-labelledby="transmission-title" className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 scroll-mt-24">
-        <div className="rounded-2xl border border-line bg-ink-800 p-8 md:p-12">
-          <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-            <div>
-              <p className="text-sm tracking-[0.16em] uppercase text-muted">Founder project · {TRANSMISSION.status}</p>
-              <h2 id="transmission-title" className="mt-5 font-display text-3xl md:text-4xl text-bone">{TRANSMISSION.name}</h2>
-              <p className="mt-4 text-lg text-bone leading-relaxed">Cinematic horror. Escape-room puzzles. The city outside.</p>
-            </div>
-            <div>
-              <p className="text-lg text-muted leading-relaxed">
-                A game in development by VaultScaler founder Ian Green, bringing escape-room puzzles and real-world city
-                interaction into a cinematic horror experience. It begins in Las Vegas.
-              </p>
-              <a href={TRANSMISSION.url} className="mt-7 inline-block rounded-full border border-bone px-5 py-2.5 text-base text-bone hover:bg-bone hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone">
-                Explore Transmission
-              </a>
-              <p className="mt-3 text-sm text-muted">transmissionlv.com</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="how" className="border-t border-line">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
-          <h2 id="how" className="eyebrow">How we work</h2>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
-            {PRINCIPLES.map((p) => (
-              <div key={p.lead}>
-                <h3 className="font-display text-2xl text-bone">{p.lead}</h3>
-                <p className="mt-3 text-muted leading-relaxed">{p.body}</p>
+          <dl className="studio-game-facts">
+            {GAME_FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
               </div>
             ))}
-          </div>
-          <p className="mt-14 text-muted">
-            Questions or ideas: <a href={`mailto:${SITE.email}`} className="text-bone underline underline-offset-4 hover:text-muted">{SITE.email}</a>
-          </p>
+          </dl>
         </div>
       </section>
-    </>
+
+      <section id="studio" aria-labelledby="studio-title" className="studio-section scroll-mt-20">
+        <div className="studio-container">
+          <div className="studio-introduction">
+            <div>
+              <p className="studio-kicker">The studio</p>
+              <h2 id="studio-title" className="studio-section-title">One creator.<br />One universe.</h2>
+            </div>
+            <div className="studio-about-copy">
+              <p>
+                VaultScaler is an independent game studio founded by Ian Green.
+                Transmission is its first game, and the reason the studio exists.
+              </p>
+              <p>
+                Ian creates and directs the game, writes the accompanying serialized novel
+                and composes the original music. Three forms of the same world, with one author behind them.
+              </p>
+            </div>
+          </div>
+
+          <div className="studio-principle">
+            <h3>Fun first.</h3>
+            <div>
+              <p>That is the rule the work is judged by.</p>
+              <p>
+                The horror is unsettling; the splatter is absurd. A world of muted colour,
+                clay-like textures, cloth, wire and ash.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-title" className="studio-contact">
+        <div className="studio-container studio-contact-inner">
+          <div>
+            <p className="studio-kicker">Contact</p>
+            <h2 id="contact-title" className="mt-4 font-display text-3xl sm:text-4xl text-bone">Talk to Ian.</h2>
+          </div>
+          <a href={`mailto:${SITE.email}`} className="studio-email">{SITE.email}</a>
+        </div>
+      </section>
+    </div>
   );
 }
