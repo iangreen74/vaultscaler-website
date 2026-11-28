@@ -68,6 +68,9 @@ All agents follow these principles:
 > consultancy offers (Exposure Assessment, services) are retired: their routes show a noindex
 > notice and are out of navigation and the sitemap. Voice: plain, declarative, unhurried, no hype.
 > Design: the dark, restrained site frame; Takes pages use the app's own ivory paper and Newsreader.
+> Transmission is a founder project in development, featured on the homepage and linked to
+> `https://transmissionlv.com`. Describe the game as in development by Ian Green; do not
+> imply a release date, current availability, or a decided publishing relationship.
 > Never claim: pricing, testimonials, customer numbers, hands-free use, flawless transcription,
 > zero data loss, or Windows/Linux availability. No download link until a signed, notarized release
 > has been verified (lib/site.ts, TAKES.downloadAvailable). Screenshots: synthetic writing only.
@@ -93,6 +96,13 @@ Push-to-deploy CI/CD via GitHub Actions (`.github/workflows/deploy.yml`) — **n
 assumes a scoped AWS role via OIDC (`vars.AWS_DEPLOY_ROLE_ARN`, `us-east-1`), syncs to S3
 (`vaultscaler-com-static-site --delete`), and invalidates CloudFront (`E1Y23HE42FDF87`).
 Merge-to-`main` is the go-live gate and belongs to Ian; a PR build never deploys.
+
+The workflow invokes `scripts/deploy_site.py`: it proves a persistent snapshot roundtrip
+and the existing live baseline before publishing, verifies origin and public bytes after
+invalidation, and restores and verifies the snapshot on failure. Takes downloads, Takes
+update feeds, and `_deploy-backups/` remain excluded from site deletion. The build job runs
+`scripts/test_deploy_site.py` to exercise failure and rollback paths; real AWS permission,
+snapshot, and public-content checks still run during deployment. Do not weaken these gates.
 
 ## Architecture
 

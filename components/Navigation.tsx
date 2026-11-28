@@ -7,6 +7,7 @@ import { trackNavClick } from '@/lib/analytics';
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Takes', href: '/takes/' },
+  { label: 'Transmission', href: '/#transmission' },
   { label: 'Release notes', href: '/takes/release-notes/' },
   { label: 'Support', href: '/takes/support/' },
   { label: 'Contact', href: '/contact/' },

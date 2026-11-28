@@ -13,6 +13,12 @@ Takes is a writing workspace built around speaking. You say a thought and Takes 
 - Privacy: recordings, writing and transcription stay on the Mac. No account, no analytics. The app uses the internet only to check for and download signed updates from vaultscaler.com.
 - Limits: transcription makes mistakes (the recording is kept so you can check); English only; not hands-free.
 
+## Transmission
+
+Transmission is a cinematic horror escape-room game in development by VaultScaler founder Ian Green. It combines escape-room puzzles with real-world city interaction, beginning in Las Vegas.
+
+- Project website: https://transmissionlv.com
+
 ## Pages
 
 - https://vaultscaler.com/takes/ — Takes

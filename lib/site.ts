@@ -9,7 +9,7 @@ export const SITE = {
   location: "Las Vegas",
   tagline: "Thoughtfully designed software, made in Las Vegas.",
   description:
-    "VaultScaler makes thoughtfully designed software. Its first product is Takes, a writing workspace built around speaking: say a thought, keep every take, arrange them into a manuscript, and return to your work. Transcription happens on your Mac.",
+    "VaultScaler makes thoughtfully designed software. Discover Takes, a writing workspace built around speaking, and Transmission, a cinematic horror escape-room game in development by founder Ian Green.",
   keywords: [
     "VaultScaler",
     "Takes",
@@ -19,7 +19,18 @@ export const SITE = {
     "local transcription",
     "manuscript arrangement",
     "writing by voice",
+    "Transmission",
+    "Ian Green",
+    "escape-room game",
+    "Las Vegas",
   ],
+};
+
+// A founder project in development. This is not a release or publishing announcement.
+export const TRANSMISSION = {
+  name: "Transmission",
+  url: "https://transmissionlv.com",
+  status: "In development",
 };
 
 // Takes: what is true today. Update when a release is published, not before.
