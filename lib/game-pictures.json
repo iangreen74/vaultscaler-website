@@ -1,0 +1,30 @@
+{
+ "note": "Built from the game studio's list (build/models/web-2/list.json): only pictures Ian has ticked. Regenerate, never hand-edit.",
+ "pictures": [
+  {
+   "id": "vision",
+   "src": "/game/vision.jpg",
+   "alt": "Her vision: the burning city"
+  },
+  {
+   "id": "tana",
+   "src": "/game/tana.jpg",
+   "alt": "Tana and her gun"
+  },
+  {
+   "id": "thing",
+   "src": "/game/thing.jpg",
+   "alt": "The thing above, its faces"
+  },
+  {
+   "id": "couple",
+   "src": "/game/couple.jpg",
+   "alt": "The couple in the projector's light"
+  },
+  {
+   "id": "hall",
+   "src": "/game/hall.jpg",
+   "alt": "The hall of faces"
+  }
+ ]
+}

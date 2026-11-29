@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { SITE, TRANSMISSION } from "@/lib/site";
+import GamePictures from "@/components/GamePictures";
+import gamePictures from "@/lib/game-pictures.json";
+
+const GAME_PICTURES = gamePictures.pictures;
 
 export const metadata: Metadata = {
   title: SITE.title,
@@ -50,11 +54,7 @@ export default function Home() {
       <JsonLd data={gameLD} />
 
       <section id="transmission" aria-labelledby="transmission-title" className="studio-hero scroll-mt-20">
-        <div className="studio-geometry" aria-hidden="true">
-          <div className="studio-geometry-frame" />
-          <div className="studio-geometry-light" />
-          <div className="studio-geometry-floor" />
-        </div>
+        <GamePictures />
         <div className="studio-container">
           <p className="studio-kicker">VaultScaler · Independent game studio</p>
           <h1 id="transmission-title" className="studio-hero-title">Transmission</h1>
@@ -65,8 +65,8 @@ export default function Home() {
               The story begins in present-day Las Vegas.
             </p>
             <div className="studio-hero-actions">
-              <a href={TRANSMISSION.url} className="studio-button">Visit Transmission</a>
-              <span className="text-sm text-muted">The game’s own site · 18+</span>
+              <a href={`${TRANSMISSION.url}/#key`} className="studio-button">Ask for a key</a>
+              <span className="text-sm text-muted">A key to the preview, by mail · 18+</span>
             </div>
           </div>
           <dl className="studio-game-facts">
@@ -77,6 +77,15 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section aria-label="Pictures from the game" className="studio-section game-strip">
+        <div className="studio-container game-strip-grid">
+          {GAME_PICTURES.map((p) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={p.id} src={p.src} alt={p.alt} loading="lazy" />
+          ))}
         </div>
       </section>
 
