@@ -363,3 +363,18 @@ body {
 @media print {
   .studio-home::before, .studio-geometry { display: none; }
 }
+
+/* The game's pictures (from lib/game-pictures.json: only those Ian has ticked) */
+.game-pictures { position: absolute; inset: 0; z-index: 0; }
+.game-pictures img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transition: opacity 3s ease; }
+.game-pictures img.on { opacity: 1; }
+.game-pictures-shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 12, 0.92) 0%, rgba(10, 10, 12, 0.6) 45%, rgba(10, 10, 12, 0.15) 100%); }
+.studio-hero { position: relative; }
+.game-strip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.game-strip-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+@media (max-width: 640px) {
+  .game-pictures-shade { background: linear-gradient(180deg, rgba(10, 10, 12, 0.5) 0%, rgba(10, 10, 12, 0.92) 70%); }
+}
+@media (prefers-reduced-motion: reduce) { .game-pictures img { transition: none; } }
