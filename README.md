@@ -1,23 +1,44 @@
-# VaultScaler — company website
+# VaultScaler — studio website
 
-The company website for **VaultScaler**, which makes thoughtfully designed software.
-**Takes** is the featured product; **Transmission** is a game in development by founder
-Ian Green. Next.js 16 static export, hosted on AWS S3 + CloudFront and
-shipped by push-to-deploy CI/CD.
+The website for **VaultScaler**, an independent game studio founded by Ian Green.
+**Transmission** is its first game: a single-player, third-person horror shooter in
+development for PC, for adults 18+. This repository is a Next.js 16 static export,
+hosted on AWS S3 + CloudFront and shipped by push-to-deploy CI/CD.
 
-## What the site presents
+## Website positioning and scope
 
-- **VaultScaler** — the company, with the homepage at `/`.
-- **Takes** — a writing workspace built around speaking, featured at `/takes/`.
-  Keep its release and download safeguards in `lib/site.ts`; do not add a download
-  link before a signed, notarized release has been verified.
-- **Transmission** — a cinematic horror escape-room game in development by founder
-  Ian Green, beginning in Las Vegas. The homepage section links to
-  `https://transmissionlv.com`; this repository does not contain that separate site.
+Ian's November 28, 2026 public website brief and his current explicit instructions
+are the authority for website messaging. They supersede the earlier software,
+consultancy and edge-computer-vision positioning in historical strategy documents
+and agent notes. Do not restore that positioning from an older source.
 
-The former consultancy offers are retired. For company positioning and strategy, the canonical source of truth is the
-VaultScaler doc set — *Project Instructions*, *Handover*, *Hyperlocal Doctrine*, *What
-VaultScaler Is*, and *How We Decide* — not this repo; the docs here describe the site.
+- **VaultScaler** — an independent game studio. The homepage introduces the studio
+  and leads with Transmission.
+- **Transmission** — a single-player, third-person horror shooter in development
+  for PC. Ian creates and directs the game, writes its accompanying serialized novel
+  and composes the original music. The approved public link is
+  `https://transmissionlv.com`. Do not add unannounced availability, platform or
+  release claims, store links or a novel link.
+- **Takes** — its existing product, release notes, support and privacy routes remain
+  available, with an unobtrusive support link in the footer. Preserve the release and
+  download safeguards in `lib/site.ts`; do not infer that the product has shut down.
+- **Former consultancy pages** — retained as noindex notices directing visitors to
+  the studio's current work.
+
+**Transmission is a separate workstream.** Do not modify its repository, website,
+hosting, DNS, certificates or other resources from this task. Link to the approved
+site only. VaultScaler TLS and deployment repairs belong to Ian's separate local
+Codex session; this content update does not change deployment or infrastructure.
+
+## Public presentation
+
+Keep the site quiet, dark and exact. Use plain copy, readable type, restrained blue
+and warm accents, and static grain or abstract geometry. Use game imagery only when
+Ian supplies it. The current homepage contains no game images or animated effects.
+Describe visual textures without claiming a particular asset-production method.
+Do not add studio-location claims, production-tool details, story spoilers, private
+build information or unapproved links. "Adults 18+" describes the intended audience;
+it is not an ESRB, PEGI or other formal rating.
 
 ## Quick start
 
@@ -40,14 +61,14 @@ npx serve out/       # Serve the production build locally
 
 | Route | Description | Indexed |
 |-------|-------------|---------|
-| `/` | VaultScaler company homepage | Yes |
+| `/` | VaultScaler studio and Transmission | Yes |
 | `/takes/` | Takes product page | Yes |
 | `/takes/release-notes/` | Takes release notes | Yes |
 | `/takes/support/` | Takes support | Yes |
 | `/takes/privacy/` | Takes privacy | Yes |
 | `/contact` | Contact | Yes |
 | `/privacy` | Privacy notice | Yes |
-| `/docs` | Docs hub | No |
+| `/docs` | Retired consultancy notice | No |
 | `/approach/`, `/how-it-works/`, `/services/`, `/why-local/` | Retired consultancy notices | No |
 
 ## Deployment — push-to-deploy CI/CD
@@ -97,19 +118,18 @@ remote snapshot and live-content checks.
 ```
 app/
 ├── layout.tsx          # Root layout: nav, footer, Organization JSON-LD
-├── page.tsx            # VaultScaler company homepage (/)
+├── page.tsx            # Studio homepage and Transmission (/)
 ├── takes/             # Takes product, support, privacy, release notes
 ├── contact/page.tsx    # Contact
 ├── privacy/page.tsx    # Privacy notice
-├── docs/page.tsx       # Docs hub (noindex)
+├── docs/page.tsx       # Retired consultancy notice (noindex)
 ├── robots.ts           # Crawler rules
 └── sitemap.ts          # Dynamic sitemap
 components/
 ├── Navigation.tsx      # Main nav
 ├── SiteFooter.tsx      # Footer
-├── VaultScalerLogo.tsx # Brand mark
-├── ContactForm.tsx     # Contact form
-├── FAQ.tsx             # FAQ block
+├── Retired.tsx         # Retired consultancy notices
+├── TakesChrome.tsx     # Preserved Takes page components
 ├── JsonLd.tsx          # Structured-data helper
 └── AnalyticsProvider.tsx
 lib/
@@ -119,7 +139,8 @@ lib/
 
 ## SEO
 
-- Per-page metadata (title, description, Open Graph, Twitter Cards)
+- Per-page metadata (title, description, Open Graph, Twitter Cards); the studio uses
+  a text-only social preview until approved game imagery is supplied
 - JSON-LD structured data on every page
-- `robots.ts` + `sitemap.ts` for crawlers; the Docs hub is `noindex`
+- `robots.ts` + `sitemap.ts` for crawlers; retired consultancy pages are `noindex`
 - Canonical URLs on all pages

@@ -1,36 +1,30 @@
-// Single source of truth for the company, consumed by metadata across every page.
-// VaultScaler makes software; Takes is its first product. No claim here may run ahead of
-// what has shipped: pricing, availability and platforms are stated only when true.
+// Public studio facts, consumed by metadata across the website.
+// Keep game availability and links within Ian's approved public brief.
 
 export const SITE = {
   name: "VaultScaler",
   url: "https://vaultscaler.com",
   email: "ian@vaultscaler.com",
-  location: "Las Vegas",
-  tagline: "Thoughtfully designed software, made in Las Vegas.",
+  title: "VaultScaler — independent game studio",
+  tagline: "Independent game studio.",
   description:
-    "VaultScaler makes thoughtfully designed software. Discover Takes, a writing workspace built around speaking, and Transmission, a cinematic horror escape-room game in development by founder Ian Green.",
+    "VaultScaler is Ian Green’s independent game studio. Transmission, its first game, is a single-player, third-person horror shooter in development for PC.",
   keywords: [
     "VaultScaler",
-    "Takes",
-    "writing workspace",
-    "dictation writing workspace",
-    "speak to write",
-    "local transcription",
-    "manuscript arrangement",
-    "writing by voice",
     "Transmission",
     "Ian Green",
-    "escape-room game",
-    "Las Vegas",
+    "independent game studio",
+    "third-person horror shooter",
+    "single-player PC game",
   ],
 };
 
-// A founder project in development. This is not a release or publishing announcement.
+// Transmission's website and resources are maintained separately and are out of scope.
 export const TRANSMISSION = {
   name: "Transmission",
   url: "https://transmissionlv.com",
   status: "In development",
+  description: "A single-player, third-person horror shooter in development for PC. Created and directed by Ian Green. For adults 18+.",
 };
 
 // Takes: what is true today. Update when a release is published, not before.

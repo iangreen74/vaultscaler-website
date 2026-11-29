@@ -22,7 +22,7 @@ const sans = Inter({
   display: "swap",
 });
 
-const TITLE = "VaultScaler — thoughtfully designed software";
+const TITLE = SITE.title;
 const DESC = SITE.description;
 
 export const metadata: Metadata = {
@@ -42,15 +42,15 @@ export const metadata: Metadata = {
     description: DESC,
     url: SITE.url,
     siteName: "VaultScaler",
-    images: [{ url: "/takes/writing.jpg", width: 1600, height: 974, alt: "The Takes window" }],
+    images: [],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: TITLE,
     description: DESC,
-    images: ["/takes/writing.jpg"],
+    images: [],
   },
 };
 
@@ -66,13 +66,9 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ian Green",
-    jobTitle: "Founder",
+    jobTitle: "Founder and game director",
     worksFor: { "@type": "Organization", name: SITE.name, url: `${SITE.url}/` },
-    description: "Founder of VaultScaler.",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Victoria University of Wellington",
-    },
+    description: "Founder of VaultScaler and creator and director of Transmission. Writer of its accompanying novel and composer of its original music.",
   };
 
   const organizationLD = {
@@ -83,10 +79,8 @@ export default function RootLayout({
     logo: `${SITE.url}/brand/vaultscaler-icon-v1.0/svg/vaultscaler-icon-primary.svg`,
     description: SITE.description,
     email: SITE.email,
-    foundingDate: "2025",
     founder: { "@type": "Person", name: "Ian Green" },
-    areaServed: "Worldwide",
-    knowsAbout: ["software for writers", "Mac software", "local speech transcription"],
+    knowsAbout: ["independent games", "horror games"],
   };
 
   return (

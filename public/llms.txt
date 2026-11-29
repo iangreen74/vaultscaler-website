@@ -1,28 +1,27 @@
 # VaultScaler
 
-> VaultScaler makes thoughtfully designed software. Its first product is Takes, a writing workspace built around speaking. Based in Las Vegas.
-
-VaultScaler no longer offers consulting services.
-
-## Takes
-
-Takes is a writing workspace built around speaking. You say a thought and Takes keeps it as a take: the words, recognised on your Mac, and the original recording. You gather the takes you want into a manuscript, arrange them with chapter and section headings, and return to your work where you left it. Each book, essay or article is its own project, with a history of earlier versions.
-
-- Platforms: macOS 13 or later on Apple silicon. Not available for Intel Macs, Windows or Linux.
-- Availability: the first Mac preview is being prepared and is not yet available to download.
-- Privacy: recordings, writing and transcription stay on the Mac. No account, no analytics. The app uses the internet only to check for and download signed updates from vaultscaler.com.
-- Limits: transcription makes mistakes (the recording is kept so you can check); English only; not hands-free.
+> VaultScaler is an independent game studio founded by Ian Green. Transmission is its first game.
 
 ## Transmission
 
-Transmission is a cinematic horror escape-room game in development by VaultScaler founder Ian Green. It combines escape-room puzzles with real-world city interaction, beginning in Las Vegas.
+Transmission is a single-player, third-person horror shooter in development for PC. It is for adults 18+. The story begins in present-day Las Vegas.
 
-- Project website: https://transmissionlv.com
+Ian Green is its creator and director. He writes the accompanying serialized novel and composes the original music. The work is judged by one principle: fun first.
 
-## Pages
+- Status: in development.
+- Game website: https://transmissionlv.com
+
+## Studio and contact
+
+- https://vaultscaler.com/ — the studio and Transmission
+- https://vaultscaler.com/contact/ — contact Ian Green at ian@vaultscaler.com
+- https://vaultscaler.com/privacy/ — website privacy
+
+## Earlier product information
+
+The Takes product, release notes, support and privacy pages remain available. Takes is a writing workspace built around speaking; its first Mac preview is not available to download yet.
 
 - https://vaultscaler.com/takes/ — Takes
-- https://vaultscaler.com/takes/release-notes/ — release notes
-- https://vaultscaler.com/takes/support/ — support
+- https://vaultscaler.com/takes/release-notes/ — Takes release notes
+- https://vaultscaler.com/takes/support/ — Takes support
 - https://vaultscaler.com/takes/privacy/ — Takes privacy
-- https://vaultscaler.com/contact/ — contact: ian@vaultscaler.com
