@@ -18,6 +18,12 @@ const offer: Offer = {
     { name: "Would the backup survive an attack?", text: "If the same administrator account can delete both the system and its backups, an attacker with that account can too." },
     { name: "Could someone else do it?", text: "The steps are written down as they happen, so that recovery does not depend on one person answering the phone." },
   ],
+  proof: {
+    title: "See one done",
+    text: "An invented company, six real databases, and a backup report that is all green. One came back whole, four came back with something missing, and one did not come back at all.",
+    link: "Open the demonstration",
+    path: "/recovery-test/six-green-backups/",
+  },
   getTitle: "What you are left with",
   get: [
     "The measured time to recover, and how much work would be lost",

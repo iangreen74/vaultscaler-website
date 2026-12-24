@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.2.0] - 2026-12-23
+
+### Added
+- `/recovery-test/six-green-backups/`: a demonstration recovery test, linked from the recovery
+  test offer. `drill.json` is the output of a real run.
+
 ## [6.1.0] - 2026-12-23
 
 ### Added
