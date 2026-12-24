@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed, Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
-const display = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+// The files are kept here (app/fonts, SIL Open Font License), so that a build does not depend on Google. They hold Latin letters only.
+const display = localFont({
+  src: [
+    { path: "./fonts/fraunces-normal.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/fraunces-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const sans = localFont({ src: "./fonts/inter.woff2", weight: "100 900", variable: "--font-sans", display: "swap" });
+const firm = localFont({
+  src: [
+    { path: "./fonts/barlow-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/barlow-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-firm",
   display: "swap",
 });
-
-const firm = Barlow({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-firm", display: "swap" });
-const firmHead = Barlow_Condensed({ subsets: ["latin"], weight: ["700"], variable: "--font-firm-head", display: "swap" });
+const firmHead = localFont({ src: "./fonts/barlow-condensed-700.woff2", weight: "700", variable: "--font-firm-head", display: "swap" });
 
 const TITLE = SITE.title;
 const DESC = SITE.description;

@@ -1,5 +1,10 @@
 # Changelog
 
+## [6.2.2] - 2026-12-24
+
+### Fixed
+- The fonts are kept in `app/fonts`, so a build no longer fails when Google Fonts answers differently.
+
 ## [6.2.1] - 2026-12-24
 
 ### Fixed
