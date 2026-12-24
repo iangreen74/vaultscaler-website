@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Fraunces, Inter } from "next/font/google";
+import { Barlow, Barlow_Condensed, Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
@@ -21,6 +21,9 @@ const sans = Inter({
   variable: "--font-sans",
   display: "swap",
 });
+
+const firm = Barlow({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-firm", display: "swap" });
+const firmHead = Barlow_Condensed({ subsets: ["latin"], weight: ["700"], variable: "--font-firm-head", display: "swap" });
 
 const TITLE = SITE.title;
 const DESC = SITE.description;
@@ -66,33 +69,33 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ian Green",
-    jobTitle: "Founder and game director",
+    jobTitle: "Founder",
     worksFor: { "@type": "Organization", name: SITE.name, url: `${SITE.url}/` },
-    description: "Founder of VaultScaler and creator and director of Transmission. Writer of its accompanying novel and composer of its original music.",
+    description: "Founder of VaultScaler, a one-person consultancy that checks whether AI agents are safe to switch on. Also the creator of the game Transmission.",
   };
 
   const organizationLD = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     name: SITE.name,
     url: `${SITE.url}/`,
     logo: `${SITE.url}/brand/vaultscaler-icon-v1.0/svg/vaultscaler-icon-primary.svg`,
     description: SITE.description,
     email: SITE.email,
     founder: { "@type": "Person", name: "Ian Green" },
-    knowsAbout: ["independent games", "horror games"],
+    knowsAbout: ["AI agent safety", "backup and recovery testing"],
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${firm.variable} ${firmHead.variable}`}>
       <head>
         <JsonLd data={organizationLD} />
         <JsonLd data={personLD} />
       </head>
-      <body className="antialiased bg-ink text-bone">
+      <body className="antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-bone focus:text-ink focus:rounded focus:outline-none"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white focus:text-firm-ink focus:rounded focus:outline-none"
         >
           Skip to main content
         </a>

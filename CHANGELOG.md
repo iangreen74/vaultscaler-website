@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.0] - 2026-12-23
+
+### Changed
+- The homepage is now about the consultancy: a check that answers whether an AI agent is
+  safe to switch on, the full job, and a backup recovery test.
+- Transmission moved from the homepage to one line in the footer.
+- The header, footer, contact page, retired pages, metadata and `llms.txt` match.
+
 ## [5.1.2] - 2026-09-09
 
 Phase 4: remove the homepage "Proof" section.

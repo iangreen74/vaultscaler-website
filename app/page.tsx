@@ -1,124 +1,91 @@
 import type { Metadata } from "next";
+import GateScene from "@/components/GateScene";
 import JsonLd from "@/components/JsonLd";
-import { SITE, TRANSMISSION } from "@/lib/site";
+import { OFFERS, SITE } from "@/lib/site";
+import "./firm.css";
 
 export const metadata: Metadata = {
   title: SITE.title,
   description: SITE.description,
   alternates: { canonical: SITE.url },
-  openGraph: {
-    title: SITE.title,
-    description: SITE.description,
-    url: SITE.url,
-    type: "website",
-    images: [],
-  },
+  openGraph: { title: SITE.title, description: SITE.description, url: SITE.url, type: "website", images: [] },
   twitter: { card: "summary", title: SITE.title, description: SITE.description, images: [] },
 };
 
-const GAME_FACTS = [
-  { label: "Status", value: TRANSMISSION.status },
-  { label: "Format", value: "Single-player" },
-  { label: "Platform", value: "PC" },
-  { label: "Audience", value: "Adults 18+" },
+const STEPS = [
+  { name: "A call", text: "Half an hour on what the agent does and who is worried about it." },
+  { name: "A fixed price", text: "One page that says what is tested, what is not, and what it costs." },
+  { name: "The tests", text: "Run on a copy, with invented data where possible. Your team can watch." },
+  { name: "The answer", text: "Yes, no, or yes once these things change. We go through it together." },
+];
+
+const QUESTIONS = [
+  { q: "How big is VaultScaler?", a: "One person. The person you speak to on the first call does the work." },
+  { q: "Who have you done this for?", a: "This is a new service with no client stories yet. The working demonstration is there so that you can judge the method yourself." },
+  { q: "Do you sell the AI?", a: "No. The check works with the agent you already have, and VaultScaler takes no commission on any product." },
+  { q: "Will you need our live systems?", a: "Not for the check. It needs a list of what the agent can reach and a copy to test on." },
 ];
 
 export default function Home() {
-  const websiteLD = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE.name,
-    url: `${SITE.url}/`,
-  };
-  const gameLD = {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    name: TRANSMISSION.name,
-    url: TRANSMISSION.url,
-    description: TRANSMISSION.description,
-    gamePlatform: "PC",
-    playMode: "SinglePlayer",
-    genre: ["Horror", "Shooter"],
-    creativeWorkStatus: TRANSMISSION.status,
-    audience: { "@type": "Audience", audienceType: "Adults 18+" },
-    creator: { "@type": "Person", name: "Ian Green" },
-  };
-
+  const websiteLD = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: `${SITE.url}/` };
   return (
-    <div className="studio-home">
+    <div className="firm">
       <JsonLd data={websiteLD} />
-      <JsonLd data={gameLD} />
-
-      <section id="transmission" aria-labelledby="transmission-title" className="studio-hero scroll-mt-20">
-        <div className="studio-geometry" aria-hidden="true">
-          <div className="studio-geometry-frame" />
-          <div className="studio-geometry-light" />
-          <div className="studio-geometry-floor" />
-        </div>
-        <div className="studio-container">
-          <p className="studio-kicker">VaultScaler · Independent game studio</p>
-          <h1 id="transmission-title" className="studio-hero-title">Transmission</h1>
-          <div className="studio-hero-copy">
-            <p className="studio-hero-format">A third-person horror shooter.</p>
-            <p className="studio-hero-description">
-              Physical puzzles, uncanny things and absurd splatter.
-              The story begins in present-day Las Vegas.
-            </p>
-            <div className="studio-hero-actions">
-              <a href={TRANSMISSION.url} className="studio-button">Visit Transmission</a>
-              <span className="text-sm text-muted">The game’s own site · 18+</span>
-            </div>
-          </div>
-          <dl className="studio-game-facts">
-            {GAME_FACTS.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="firm-band firm-top" aria-labelledby="top-title">
+        <div className="firm-in">
+          <h1 id="top-title">Is your AI agent safe to switch on?</h1>
+          <p>It did well in the trial. Now someone has to let it touch real systems. VaultScaler finds out what it could break, puts limits around it, and proves that its changes can be undone.</p>
         </div>
       </section>
 
-      <section id="studio" aria-labelledby="studio-title" className="studio-section scroll-mt-20">
-        <div className="studio-container">
-          <div className="studio-introduction">
-            <div>
-              <p className="studio-kicker">The studio</p>
-              <h2 id="studio-title" className="studio-section-title">One creator.<br />One universe.</h2>
-            </div>
-            <div className="studio-about-copy">
-              <p>
-                VaultScaler is an independent game studio founded by Ian Green.
-                Transmission is its first game, and the reason the studio exists.
-              </p>
-              <p>
-                Ian creates and directs the game, writes the accompanying serialized novel
-                and composes the original music. Three forms of the same world, with one author behind them.
-              </p>
-            </div>
-          </div>
+      <GateScene />
 
-          <div className="studio-principle">
-            <h3>Fun first.</h3>
-            <div>
-              <p>That is the rule the work is judged by.</p>
-              <p>
-                The horror is unsettling; the splatter is absurd. A world of muted colour,
-                clay-like textures, cloth, wire and ash.
-              </p>
-            </div>
+      <section className="firm-band" id="work" aria-labelledby="work-title">
+        <div className="firm-in">
+          <h2 id="work-title">Start with a check. Buy the rest only if you need it.</h2>
+          <div className="firm-offers">
+            <article>
+              <h3>The agent check</h3>
+              <p className="firm-price">{OFFERS.check}</p>
+              <p>For a company with an AI agent in trial that nobody will sign off. You get a written answer your board can read: safe to switch on, or what has to change first.</p>
+              <ul>
+                <li>A list of everything the agent can reach, and the worst it could do with each</li>
+                <li>Trick requests and wrong requests, tried on a copy and never on live systems</li>
+                <li>Three things it did, undone, with the time each took</li>
+                <li>A one-page summary for the person who has to say yes</li>
+              </ul>
+            </article>
+            <article>
+              <h3>The full job</h3>
+              <p className="firm-price">{OFFERS.job}</p>
+              <p>Your agent in daily use, over six to eight weeks. Limits on what it can touch, a record of everything it does, and a tested way to undo it.</p>
+              <p>The price is fixed before work starts. Care afterwards is a monthly fee, and you can stop it.</p>
+              <h3 className="firm-second">Recovery test, {OFFERS.recovery}</h3>
+              <p>You have backups. This proves whether they bring your systems back, how long that takes, and what to fix first. It is done by someone who has run recovery tests before.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="contact-title" className="studio-contact">
-        <div className="studio-container studio-contact-inner">
-          <div>
-            <p className="studio-kicker">Contact</p>
-            <h2 id="contact-title" className="mt-4 font-display text-3xl sm:text-4xl text-bone">Talk to Ian.</h2>
-          </div>
-          <a href={`mailto:${SITE.email}`} className="studio-email">{SITE.email}</a>
+      <section className="firm-band firm-steps" id="how" aria-labelledby="how-title">
+        <div className="firm-in">
+          <h2 id="how-title">How the check goes</h2>
+          <ol>{STEPS.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="firm-band" id="ask" aria-labelledby="ask-title">
+        <div className="firm-in">
+          <h2 id="ask-title">Questions people ask first</h2>
+          <dl>{QUESTIONS.map((x) => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      <section className="firm-band firm-start" id="start" aria-labelledby="start-title">
+        <div className="firm-in">
+          <h2 id="start-title">Tell us what your agent is waiting for</h2>
+          <p>Three lines are enough: what it does, what it would touch, and who has to say yes.</p>
+          <p><a className="firm-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         </div>
       </section>
     </div>

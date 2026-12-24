@@ -1,21 +1,24 @@
 # VaultScaler
 
-> VaultScaler is an independent game studio founded by Ian Green. Transmission is its first game.
+> VaultScaler is Ian Green's one-person consultancy. It checks whether a company's AI agent is safe to switch on.
 
-## Transmission
+## What it offers
 
-Transmission is a single-player, third-person horror shooter in development for PC. It is for adults 18+. The story begins in present-day Las Vegas.
+- The agent check, $5,000: a written answer on whether an AI agent is safe to switch on, or what has to change first.
+- The full job, about $15,000 over six to eight weeks: the agent in daily use, with limits, a record of what it does and a tested way to undo it.
+- Recovery test, about $5,000: proof of whether backups bring systems back, how long it takes and what to fix first.
 
-Ian Green is its creator and director. He writes the accompanying serialized novel and composes the original music. The work is judged by one principle: fun first.
+This is a new service with no client stories yet.
 
-- Status: in development.
-- Game website: https://transmissionlv.com
+## Contact
 
-## Studio and contact
-
-- https://vaultscaler.com/ — the studio and Transmission
+- https://vaultscaler.com/ — offers, prices and questions
 - https://vaultscaler.com/contact/ — contact Ian Green at ian@vaultscaler.com
 - https://vaultscaler.com/privacy/ — website privacy
+
+## Also by Ian Green
+
+- https://transmissionlv.com — Transmission, a video game in development, for adults 18+
 
 ## Earlier product information
 
