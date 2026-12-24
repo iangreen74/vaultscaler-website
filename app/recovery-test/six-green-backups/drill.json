@@ -1,0 +1,224 @@
+[
+ {
+  "system": "Orders",
+  "verdict": "Comes back",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": true,
+    "found": "The newest record is 20 minutes older than the failure. The limit is 60 minutes.",
+    "fix": ""
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": true,
+    "found": "All 3,360 records match the fingerprint taken on the live system.",
+    "fix": ""
+   },
+   {
+    "name": "The documents are there",
+    "ok": true,
+    "found": "All 336 documents open and are unchanged.",
+    "fix": ""
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 1.0 seconds. The limit is 4 hours.",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "system": "Payroll",
+  "verdict": "Does not come back",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": false,
+    "found": "The backup is damaged: checksum mismatch for file \"base/5/1255\".",
+    "fix": "Test every backup file after it is written and again each week. Keep a second copy somewhere else."
+   }
+  ]
+ },
+ {
+  "system": "Stock",
+  "verdict": "Comes back, but not whole",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": false,
+    "found": "The newest record is 6 hours older than the failure. The limit is 60 minutes.",
+    "fix": "A piece is missing from the log of changes, so everything after it is gone. Find what deleted it, and raise an alarm on any gap."
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": true,
+    "found": "All 3,120 records match the fingerprint taken on the live system.",
+    "fix": ""
+   },
+   {
+    "name": "The documents are there",
+    "ok": true,
+    "found": "All 312 documents open and are unchanged.",
+    "fix": ""
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 1.0 seconds. The limit is 4 hours.",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "system": "Delivery notes",
+  "verdict": "Comes back, but not whole",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": true,
+    "found": "The newest record is 20 minutes older than the failure. The limit is 4 hours.",
+    "fix": ""
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": true,
+    "found": "All 3,360 records match the fingerprint taken on the live system.",
+    "fix": ""
+   },
+   {
+    "name": "The documents are there",
+    "ok": false,
+    "found": "336 of 336 documents that the records point to are missing or changed.",
+    "fix": "Add the documents folder to the backup. The database only holds their names."
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 1.0 seconds. The limit is 8 hours.",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "system": "Customers",
+  "verdict": "Comes back, but not whole",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": false,
+    "found": "The newest record is 42 days older than the failure. The limit is 4 hours.",
+    "fix": "Find out which server this backup is really made from, and raise an alarm on the age of the newest record inside it."
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": false,
+    "found": "The records are older than every fingerprint taken on the live system, so nothing can be compared.",
+    "fix": "Fix the age of the backup first."
+   },
+   {
+    "name": "The documents are there",
+    "ok": true,
+    "found": "All 150 documents open and are unchanged.",
+    "fix": ""
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 0.3 seconds. The limit is 8 hours.",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "system": "Invoices",
+  "verdict": "Comes back, but not whole",
+  "checks": [
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": true,
+    "found": "The newest record is 19 hours older than the failure. The limit is 24 hours.",
+    "fix": ""
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": false,
+    "found": "756 records came back. The live system held 3,000 at that moment.",
+    "fix": "Run the backup with an account that can see every record, and compare the count each night."
+   },
+   {
+    "name": "The documents are there",
+    "ok": true,
+    "found": "All 300 documents open and are unchanged.",
+    "fix": ""
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 0.5 seconds. The limit is 24 hours.",
+    "fix": ""
+   }
+  ]
+ }
+]

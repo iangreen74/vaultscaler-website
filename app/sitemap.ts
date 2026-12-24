@@ -9,6 +9,7 @@ const ROUTE_SOURCES: Record<string, string[]> = {
   "": ["app/page.tsx", "app/layout.tsx", "lib/site.ts"],
   "ai-agent-check": ["app/ai-agent-check/page.tsx", "lib/site.ts"],
   "recovery-test": ["app/recovery-test/page.tsx", "lib/site.ts"],
+  "recovery-test/six-green-backups": ["app/recovery-test/six-green-backups/page.tsx", "app/recovery-test/six-green-backups/drill.json"],
   "takes": ["app/takes/page.tsx", "lib/site.ts"],
   "takes/release-notes": ["app/takes/release-notes/page.tsx"],
   "takes/support": ["app/takes/support/page.tsx"],
@@ -37,7 +38,7 @@ function lastModifiedFor(files: string[]): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const mainRoutes = ["", "ai-agent-check", "recovery-test", "takes", "takes/release-notes", "takes/support", "takes/privacy", "contact", "privacy"];
+  const mainRoutes = ["", "ai-agent-check", "recovery-test", "recovery-test/six-green-backups", "takes", "takes/release-notes", "takes/support", "takes/privacy", "contact", "privacy"];
 
   const priorityFor = (p: string): number => (p === "" ? 1.0 : p === "ai-agent-check" || p === "recovery-test" ? 0.8 : p === "contact" ? 0.6 : 0.4);
 

@@ -40,7 +40,27 @@
 .firm dd { margin-top: 0.35em; }
 .firm-start { background: var(--go); }
 .firm-mail { font-size: clamp(1.25rem, 3.4vw, 1.75rem); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
+.drill { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); margin-top: 28px; color: var(--ink); background: var(--deep); }
+.firm .drill-list button { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; min-height: 76px; border: 0; border-bottom: 1px solid #3a4796; border-radius: 0; background: var(--deep); color: #fff; font-weight: 400; }
+.firm .drill-list button:hover { background: #28347f; }
+.firm .drill-list button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.firm .drill-list button:focus-visible { outline-color: var(--go); outline-offset: -3px; }
+.drill-list strong { font-size: 1.15rem; }
+.drill-tag { flex: none; max-width: 9.5em; padding: 5px 11px; font-weight: 600; line-height: 1.2; text-align: center; }
+.drill-whole { background: #5fe08a; color: #0d3320; }
+.drill-part { background: var(--go); color: var(--ink); }
+.drill-gone { background: #c62f22; color: #fff; }
+.drill-one { min-width: 0; padding: clamp(18px, 3vw, 34px); background: #fff; scroll-margin-top: 5rem; }
+.firm .drill-one ul { list-style: none; padding: 0; }
+.firm .drill-one li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); margin: 0; padding: 9px 0; border-top: 1px solid var(--floor); }
+.firm .drill-one p { margin: 0.15em 0; font-size: 1rem; }
+.drill-yes, .drill-no { font-weight: 600; color: #177245; }
+.drill-no { color: #c62f22; }
+.drill-fix { margin-top: 14px; padding: 12px 16px; background: var(--go); }
+.drill-map { margin-top: 26px; overflow-x: auto; }
+.drill-map svg { display: block; width: 100%; min-width: 640px; height: auto; }
 @media (max-width: 760px) {
+  .drill { grid-template-columns: minmax(0, 1fr); }
   .firm-offers, .firm dl { grid-template-columns: minmax(0, 1fr); }
   .firm ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .firm button { flex: 1 1 100%; }

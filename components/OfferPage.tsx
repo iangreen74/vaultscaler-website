@@ -8,6 +8,7 @@ export type Offer = {
   checksTitle: string; checks: { name: string; text: string }[];
   getTitle: string; get: string[]; limits: string;
   askTitle: string; ask: string;
+  proof?: { title: string; text: string; link: string; path: string };
 };
 
 export const offerMetadata = (o: Offer, title: string) => ({
@@ -40,6 +41,15 @@ export default function OfferPage({ offer: o }: { offer: Offer }) {
           <dl>{o.checks.map((c) => <div key={c.name}><dt>{c.name}</dt><dd>{c.text}</dd></div>)}</dl>
         </div>
       </section>
+      {o.proof && (
+        <section className="firm-band firm-steps" aria-labelledby="proof">
+          <div className="firm-in">
+            <h2 id="proof">{o.proof.title}</h2>
+            <p>{o.proof.text}</p>
+            <p><a className="firm-more" href={o.proof.path}>{o.proof.link}</a></p>
+          </div>
+        </section>
+      )}
       <section className="firm-band firm-tint" aria-labelledby="get">
         <div className="firm-in">
           <h2 id="get">{o.getTitle}</h2>

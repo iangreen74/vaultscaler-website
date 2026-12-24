@@ -14,6 +14,7 @@ This is a new service with no client stories yet.
 
 - https://vaultscaler.com/ai-agent-check/ — the seven things to check before an AI agent is switched on
 - https://vaultscaler.com/recovery-test/ — what a backup recovery test measures and what it leaves you with
+- https://vaultscaler.com/recovery-test/six-green-backups/ — a demonstration: six backups of an invented company reported success, one came back whole
 
 ## Contact
 
