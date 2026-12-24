@@ -4,6 +4,7 @@ export const SITE = {
   name: "VaultScaler",
   url: "https://vaultscaler.com",
   email: "ian@vaultscaler.com",
+  picture: { url: "/share.png", width: 1200, height: 630, alt: "A small robot carrying a key card stops at a gate, watched from the booth beside it." },
   title: "VaultScaler — is your AI agent safe to switch on?",
   tagline: "Is your AI agent safe to switch on?",
   description:

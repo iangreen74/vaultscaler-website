@@ -1,5 +1,4 @@
 // Pages from earlier offers: old links land here instead of on an offer that no longer exists.
-import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export const retiredMetadata = (_path: string) => ({
@@ -15,7 +14,7 @@ export default function Retired() {
       <div className="max-w-2xl mx-auto px-5 sm:px-8 py-24">
         <h1 className="font-firm font-bold text-4xl text-firm-ink">This offer has ended.</h1>
         <p className="mt-6 text-firm-soft leading-relaxed">
-          VaultScaler now does something else: it <Link href="/" className="text-firm-ink underline underline-offset-4 hover:no-underline">checks whether an AI agent is safe to switch on</Link>.
+          VaultScaler now does something else: it <a href="/" className="text-firm-ink underline underline-offset-4 hover:no-underline">checks whether an AI agent is safe to switch on</a>.
           For questions, write to{" "}
           <a href={`mailto:${SITE.email}`} className="text-firm-ink underline underline-offset-4 hover:no-underline">{SITE.email}</a>.
         </p>

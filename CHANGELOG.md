@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.1.0] - 2026-12-23
+
+### Added
+- A page for each offer: `/ai-agent-check/` and `/recovery-test/`, with structured data, and a
+  picture for shared links.
+
+### Changed
+- The privacy page now says that visits are counted from server records kept for 30 days.
+- `robots.txt` names the search and reading agents of ChatGPT, Claude and Perplexity.
+
+### Removed
+- The unused Umami helpers. The pages load no measuring scripts.
+
 ## [6.0.0] - 2026-12-23
 
 ### Changed

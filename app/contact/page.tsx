@@ -1,6 +1,5 @@
 // Route: /contact — one verified way to reach VaultScaler: email.
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +20,7 @@ export default function Contact() {
           <a href={`mailto:${SITE.email}`} className="text-firm-ink underline underline-offset-4 hover:no-underline">{SITE.email}</a>
         </p>
         <p className="mt-8 text-firm-soft leading-relaxed">
-          For help with Takes, visit the <Link href="/takes/support/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes support page</Link>.
+          For help with Takes, visit the <a href="/takes/support/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes support page</a>.
         </p>
       </div>
     </section>

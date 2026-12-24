@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy | VaultScaler',
   description:
-    "How vaultscaler.com and VaultScaler handle data: no cookies, no analytics, request logging off. Takes has its own privacy page.",
+    "How vaultscaler.com and VaultScaler handle data: no cookies, no tracking scripts, visits counted from server records kept for 30 days. Takes has its own privacy page.",
   alternates: { canonical: `${SITE.url}/privacy/` },
   robots: { index: true, follow: true },
 };
@@ -15,15 +14,20 @@ export default function PrivacyPage() {
     <section className="py-20 md:py-24">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <h1 className="font-firm font-bold text-4xl md:text-5xl text-firm-ink">Privacy</h1>
-        <p className="mt-3 text-sm text-firm-soft">Last updated: draft for review, September 2026</p>
+        <p className="mt-3 text-sm text-firm-soft">Last updated: December 23, 2026</p>
 
         <div className="mt-12 space-y-10">
           <div>
             <h2 className="font-firm font-bold text-xl text-firm-ink mb-3">This website</h2>
             <p className="text-firm-soft leading-relaxed">
-              vaultscaler.com sets no cookies and loads no analytics or tracking scripts. It is served by Amazon Web
-              Services (S3 and CloudFront), with request logging turned off. If that ever changes, this notice will say
-              so first.
+              We count visits to vaultscaler.com. The site sets no cookies and loads no tracking scripts. Instead,
+              Amazon Web Services, which hosts the site, writes a record of each request: the date and time, the page,
+              the internet address and country it came from, the browser, and the page that linked here.
+            </p>
+            <p className="mt-4 text-firm-soft leading-relaxed">
+              We use these records to see how many people visit, which pages they read and how they found us. We do not
+              use them to work out who you are, and we do not sell or share them. Records are deleted after 30 days.
+              After that we keep only daily totals, which contain no internet addresses.
             </p>
           </div>
 
@@ -32,7 +36,7 @@ export default function PrivacyPage() {
             <p className="text-firm-soft leading-relaxed">
               Takes, our Mac app, records and transcribes on your Mac and has no account or analytics. It uses the
               internet only to check for and download updates. The details are on the{' '}
-              <Link href="/takes/privacy/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes privacy page</Link>.
+              <a href="/takes/privacy/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes privacy page</a>.
             </p>
           </div>
 
