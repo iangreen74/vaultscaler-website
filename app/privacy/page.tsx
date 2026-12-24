@@ -14,19 +14,20 @@ export default function PrivacyPage() {
     <section className="py-20 md:py-24">
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <h1 className="font-firm font-bold text-4xl md:text-5xl text-firm-ink">Privacy</h1>
-        <p className="mt-3 text-sm text-firm-soft">Last updated: December 23, 2026</p>
+        <p className="mt-3 text-sm text-firm-soft">Last updated: December 24, 2026</p>
 
         <div className="mt-12 space-y-10">
           <div>
             <h2 className="font-firm font-bold text-xl text-firm-ink mb-3">This website</h2>
             <p className="text-firm-soft leading-relaxed">
               We count visits to vaultscaler.com. The site sets no cookies and loads no tracking scripts. Instead,
-              Amazon Web Services, which hosts the site, writes a record of each request: the date and time, the page,
-              the internet address and country it came from, the browser, and the page that linked here.
+              Amazon Web Services, which hosts the site, writes a record of each request: the date and time, the page
+              and anything added to its address after a question mark, the internet address and country it came from, the browser, and the page that linked here.
             </p>
             <p className="mt-4 text-firm-soft leading-relaxed">
               We use these records to see how many people visit, which pages they read and how they found us. We do not
-              use them to work out who you are, and we do not sell or share them. Records are deleted after 30 days.
+              use them to work out who you are, and we do not sell or share them. Records are deleted after 30 days. The
+              copy we count from is on our own computer, and if that is switched off, it is cleared when it next starts.
               After that we keep only daily totals, which contain no internet addresses.
             </p>
           </div>

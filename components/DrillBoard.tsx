@@ -32,7 +32,7 @@ export default function DrillBoard({ drills }: { drills: Drill[] }) {
             <li key={c.name}><span className={c.ok ? "drill-yes" : "drill-no"}>{c.ok ? "Yes" : "No"}</span><div><strong>{c.name}</strong><p>{c.found}</p></div></li>
           ))}
         </ul>
-        {one.checks.length === 1 && <p>The other five checks need a system that starts.</p>}
+        {one.verdict === "Does not come back" && <p>The other checks need a system that starts.</p>}
         {fixes.length > 0 && <div className="drill-fix"><strong>What to fix</strong>{fixes.map((c) => <p key={c.name}>{c.fix}</p>)}</div>}
       </div>
     </div>

@@ -8,7 +8,7 @@ export const SITE = {
   title: "VaultScaler — is your AI agent safe to switch on?",
   tagline: "Is your AI agent safe to switch on?",
   description:
-    "VaultScaler is Ian Green’s one-person consultancy. It finds out what a company’s AI agent could break, puts limits around it, and proves that its changes can be undone.",
+    "VaultScaler is Ian Green’s one-person consultancy. It finds out what a company’s AI agent could break, puts limits around it, and tests whether its changes can be undone.",
   keywords: [
     "VaultScaler",
     "Ian Green",
