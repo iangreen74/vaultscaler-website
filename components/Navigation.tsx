@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { trackNavClick } from '@/lib/analytics';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -15,10 +14,7 @@ const NAV_LINKS = [
 export default function Navigation() {
   const [open, setOpen] = useState(false);
 
-  const onNav = (label: string) => {
-    trackNavClick(label);
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   return (
     <>
@@ -28,7 +24,7 @@ export default function Navigation() {
           <div className="flex justify-between items-center h-20">
             <Link
               href="/"
-              onClick={() => onNav('Logo')}
+              onClick={close}
               className="flex items-center group"
             >
               <span className="studio-wordmark">
@@ -41,7 +37,6 @@ export default function Navigation() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  onClick={() => trackNavClick(l.label)}
                   className="whitespace-nowrap text-base text-white hover:underline underline-offset-4"
                 >
                   {l.label}
@@ -76,7 +71,7 @@ export default function Navigation() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  onClick={() => onNav(l.label)}
+                  onClick={close}
                   className="block px-1 py-3 text-base text-white hover:underline border-b border-white/20 last:border-0"
                 >
                   {l.label}

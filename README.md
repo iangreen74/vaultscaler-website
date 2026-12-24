@@ -103,10 +103,9 @@ components/
 ├── Retired.tsx         # Retired consultancy notices
 ├── TakesChrome.tsx     # Preserved Takes page components
 ├── JsonLd.tsx          # Structured-data helper
-└── AnalyticsProvider.tsx
+└── OfferPage.tsx       # One offer on its own page
 lib/
-├── site.ts             # Central site config
-└── analytics.ts        # Analytics helpers
+└── site.ts             # Central site config
 ```
 
 ## SEO

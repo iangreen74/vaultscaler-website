@@ -30,6 +30,8 @@
 .firm .firm-second { margin-top: 1.4em; }
 .firm ul { list-style: disc; padding-left: 1.15em; margin: 0.8em 0; }
 .firm ul li { margin: 0.35em 0; }
+.firm-more { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.firm-tint { background: var(--floor); }
 .firm-steps { background: var(--deep); color: #fff; }
 .firm ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
 .firm ol li { border-top: 4px solid var(--go); padding-top: 14px; }

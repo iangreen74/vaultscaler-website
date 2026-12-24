@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Barlow, Barlow_Condensed, Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import AnalyticsProvider from "@/components/AnalyticsProvider";
 import { SITE } from "@/lib/site";
 
 const display = Fraunces({
@@ -45,26 +43,21 @@ export const metadata: Metadata = {
     description: DESC,
     url: SITE.url,
     siteName: "VaultScaler",
-    images: [],
+    images: [SITE.picture],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: TITLE,
     description: DESC,
-    images: [],
+    images: [SITE.picture],
   },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-  const UMAMI_SRC = process.env.NEXT_PUBLIC_UMAMI_SRC;
-  const UMAMI_HOST_URL = process.env.NEXT_PUBLIC_UMAMI_HOST_URL;
-  const UMAMI_DOMAINS = process.env.NEXT_PUBLIC_UMAMI_DOMAINS;
-
   const personLD = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -99,20 +92,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {UMAMI_WEBSITE_ID && UMAMI_SRC ? (
-          <Script
-            defer
-            src={UMAMI_SRC}
-            data-website-id={UMAMI_WEBSITE_ID}
-            data-do-not-track="true"
-            data-exclude-search="true"
-            data-exclude-hash="true"
-            {...(UMAMI_HOST_URL ? { "data-host-url": UMAMI_HOST_URL } : {})}
-            {...(UMAMI_DOMAINS ? { "data-domains": UMAMI_DOMAINS } : {})}
-          />
-        ) : null}
         <Navigation />
-        <AnalyticsProvider />
         <main id="main-content">{children}</main>
         <SiteFooter />
       </body>

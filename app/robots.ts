@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       // Explicitly allow AI crawlers
       {
-        userAgent: ["GPTBot", "ChatGPT-User", "Google-Extended", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Bytespider", "CCBot", "cohere-ai"],
+        userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Extended", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User", "Bytespider", "CCBot", "cohere-ai"],
         allow: ["/"],
         disallow: ["/docs"],
       },

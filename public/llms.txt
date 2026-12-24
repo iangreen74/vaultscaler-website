@@ -10,6 +10,11 @@
 
 This is a new service with no client stories yet.
 
+## Pages for each offer
+
+- https://vaultscaler.com/ai-agent-check/ — the seven things to check before an AI agent is switched on
+- https://vaultscaler.com/recovery-test/ — what a backup recovery test measures and what it leaves you with
+
 ## Contact
 
 - https://vaultscaler.com/ — offers, prices and questions
