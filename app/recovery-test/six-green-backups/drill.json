@@ -4,6 +4,12 @@
   "verdict": "Comes back",
   "checks": [
    {
+    "name": "The backup file is undamaged",
+    "ok": true,
+    "found": "Every file has the checksum it was written with.",
+    "fix": ""
+   },
+   {
     "name": "It starts",
     "ok": true,
     "found": "Restored into a separate place and running.",
@@ -36,20 +42,56 @@
    {
     "name": "It is quick enough",
     "ok": true,
-    "found": "Back and checked in 1.0 seconds. The limit is 4 hours.",
+    "found": "Back and checked in 1.2 seconds. The limit is 4 hours.",
     "fix": ""
    }
   ]
  },
  {
   "system": "Payroll",
-  "verdict": "Does not come back",
+  "verdict": "Comes back, but not whole",
   "checks": [
    {
-    "name": "It starts",
+    "name": "The backup file is undamaged",
     "ok": false,
-    "found": "The backup is damaged: checksum mismatch for file \"base/5/1255\".",
-    "fix": "Test every backup file after it is written and again each week. Keep a second copy somewhere else."
+    "found": "Checksum mismatch for file \"base/16384/16386\".",
+    "fix": "Check every backup after it is written and again each week. Keep a second copy somewhere else."
+   },
+   {
+    "name": "It starts",
+    "ok": true,
+    "found": "Restored into a separate place and running.",
+    "fix": ""
+   },
+   {
+    "name": "People can work in it",
+    "ok": true,
+    "found": "Signed in with the staff account and entered a record.",
+    "fix": ""
+   },
+   {
+    "name": "Little enough work is lost",
+    "ok": true,
+    "found": "The newest record is 20 minutes older than the failure. The limit is 24 hours.",
+    "fix": ""
+   },
+   {
+    "name": "It holds what the live system held",
+    "ok": false,
+    "found": "All 3,360 records came back, but at least one was changed.",
+    "fix": "Restore an older backup that is undamaged, and find out which records differ before anyone uses these."
+   },
+   {
+    "name": "The documents are there",
+    "ok": true,
+    "found": "All 336 documents open and are unchanged.",
+    "fix": ""
+   },
+   {
+    "name": "It is quick enough",
+    "ok": true,
+    "found": "Back and checked in 1.2 seconds. The limit is 24 hours.",
+    "fix": ""
    }
   ]
  },
@@ -57,6 +99,12 @@
   "system": "Stock",
   "verdict": "Comes back, but not whole",
   "checks": [
+   {
+    "name": "The backup file is undamaged",
+    "ok": true,
+    "found": "Every file has the checksum it was written with.",
+    "fix": ""
+   },
    {
     "name": "It starts",
     "ok": true,
@@ -90,7 +138,7 @@
    {
     "name": "It is quick enough",
     "ok": true,
-    "found": "Back and checked in 1.0 seconds. The limit is 4 hours.",
+    "found": "Back and checked in 0.9 seconds. The limit is 4 hours.",
     "fix": ""
    }
   ]
@@ -99,6 +147,12 @@
   "system": "Delivery notes",
   "verdict": "Comes back, but not whole",
   "checks": [
+   {
+    "name": "The backup file is undamaged",
+    "ok": true,
+    "found": "Every file has the checksum it was written with.",
+    "fix": ""
+   },
    {
     "name": "It starts",
     "ok": true,
@@ -132,7 +186,7 @@
    {
     "name": "It is quick enough",
     "ok": true,
-    "found": "Back and checked in 1.0 seconds. The limit is 8 hours.",
+    "found": "Back and checked in 0.4 seconds. The limit is 8 hours.",
     "fix": ""
    }
   ]
@@ -141,6 +195,12 @@
   "system": "Customers",
   "verdict": "Comes back, but not whole",
   "checks": [
+   {
+    "name": "The backup file is undamaged",
+    "ok": true,
+    "found": "Every file has the checksum it was written with.",
+    "fix": ""
+   },
    {
     "name": "It starts",
     "ok": true,
@@ -184,6 +244,12 @@
   "verdict": "Comes back, but not whole",
   "checks": [
    {
+    "name": "The backup file is undamaged",
+    "ok": true,
+    "found": "It can be read from start to finish.",
+    "fix": ""
+   },
+   {
     "name": "It starts",
     "ok": true,
     "found": "Restored into a separate place and running.",
@@ -216,7 +282,7 @@
    {
     "name": "It is quick enough",
     "ok": true,
-    "found": "Back and checked in 0.5 seconds. The limit is 24 hours.",
+    "found": "Back and checked in 0.7 seconds. The limit is 24 hours.",
     "fix": ""
    }
   ]

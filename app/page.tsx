@@ -34,7 +34,7 @@ export default function Home() {
       <section className="firm-band firm-top" aria-labelledby="top-title">
         <div className="firm-in">
           <h1 id="top-title">Is your AI agent safe to switch on?</h1>
-          <p>It did well in the trial. Now someone has to let it touch real systems. VaultScaler finds out what it could break, puts limits around it, and proves that its changes can be undone.</p>
+          <p>It did well in the trial. Now someone has to let it touch real systems. VaultScaler finds out what it could break, puts limits around it, and tests whether its changes can be undone.</p>
         </div>
       </section>
 

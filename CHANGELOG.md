@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.2.1] - 2026-12-24
+
+### Fixed
+- The recovery demonstration now shows a run in which the damaged payroll is restored as well. It
+  comes back with a changed record. The text on containment, seals and the built-in check says only
+  what the platform does.
+- The agent check tests whether changes can be undone; it does not promise that they can.
+- The privacy page names the text after a question mark in an address, and the copy used for counting.
+
 ## [6.2.0] - 2026-12-23
 
 ### Added

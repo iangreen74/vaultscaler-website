@@ -20,7 +20,7 @@ const offer: Offer = {
   ],
   proof: {
     title: "See one done",
-    text: "An invented company, six real databases, and a backup report that is all green. One came back whole, four came back with something missing, and one did not come back at all.",
+    text: "An invented company, six real databases, and a backup report that is all green. All six came back and let people in. Only one was whole.",
     link: "Open the demonstration",
     path: "/recovery-test/six-green-backups/",
   },
