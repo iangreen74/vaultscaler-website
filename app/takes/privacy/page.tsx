@@ -62,8 +62,9 @@ export default function TakesPrivacy() {
         <section className="mt-10" aria-labelledby="site">
           <h2 id="site" className="text-[1.5rem] font-normal">This website, and downloading Takes</h2>
           <p className="mt-4 text-paper-soft">
-            vaultscaler.com is served by Amazon Web Services (S3 and CloudFront). Request logging is not turned on for the site, and
-            it uses no analytics or tracking scripts. Downloads of Takes and its update files come from the same place. See the{" "}
+            vaultscaler.com is served by Amazon Web Services (S3 and CloudFront). It sets no cookies and uses no tracking scripts.
+            Visits are counted from a record of each request, including downloads of Takes and its update files, which come from
+            the same place. Those records are deleted after 30 days. What they hold is set out in the{" "}
             <Link href="/privacy/">website privacy notice</Link>.
           </p>
         </section>
