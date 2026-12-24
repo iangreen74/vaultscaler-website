@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import GateScene from "@/components/GateScene";
 import JsonLd from "@/components/JsonLd";
-import Link from "next/link";
 import { OFFERS, SITE } from "@/lib/site";
 import "./firm.css";
 
@@ -55,7 +54,7 @@ export default function Home() {
                 <li>Three things it did, undone, with the time each took</li>
                 <li>A one-page summary for the person who has to say yes</li>
               </ul>
-              <p><Link className="firm-more" href="/ai-agent-check/">What the check looks at, one by one</Link></p>
+              <p><a className="firm-more" href="/ai-agent-check/">What the check looks at, one by one</a></p>
             </article>
             <article>
               <h3>The full job</h3>
@@ -64,7 +63,7 @@ export default function Home() {
               <p>The price is fixed before work starts. Care afterwards is a monthly fee, and you can stop it.</p>
               <h3 className="firm-second">Recovery test, {OFFERS.recovery}</h3>
               <p>You have backups. This proves whether they bring your systems back, how long that takes, and what to fix first. It is done by someone who has run recovery tests before.</p>
-              <p><Link className="firm-more" href="/recovery-test/">What a recovery test proves</Link></p>
+              <p><a className="firm-more" href="/recovery-test/">What a recovery test proves</a></p>
             </article>
           </div>
         </div>

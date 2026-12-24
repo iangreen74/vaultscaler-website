@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 
+// Plain links, so that opening a page is one request and can be counted without a script.
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'What you can buy', href: '/#work' },
@@ -22,7 +22,7 @@ export default function Navigation() {
       <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 bg-[#1c2566]" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}>
         <div className="studio-container">
           <div className="flex justify-between items-center h-20">
-            <Link
+            <a
               href="/"
               onClick={close}
               className="flex items-center group"
@@ -30,17 +30,17 @@ export default function Navigation() {
               <span className="studio-wordmark">
                 VaultScaler
               </span>
-            </Link>
+            </a>
 
             <div className="hidden md:flex items-center gap-4 lg:gap-9">
               {NAV_LINKS.slice(1).map((l) => (
-                <Link
+                <a
                   key={l.href}
                   href={l.href}
                   className="whitespace-nowrap text-base text-white hover:underline underline-offset-4"
                 >
                   {l.label}
-                </Link>
+                </a>
               ))}
 
             </div>
@@ -68,14 +68,14 @@ export default function Navigation() {
           <div id="mobile-navigation" className="md:hidden bg-[#1c2566] border-t border-white/20">
             <div className="px-5 py-3">
               {NAV_LINKS.map((l) => (
-                <Link
+                <a
                   key={l.href}
                   href={l.href}
                   onClick={close}
                   className="block px-1 py-3 text-base text-white hover:underline border-b border-white/20 last:border-0"
                 >
                   {l.label}
-                </Link>
+                </a>
               ))}
             </div>
           </div>

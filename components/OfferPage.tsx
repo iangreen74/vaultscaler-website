@@ -1,5 +1,4 @@
 // One offer on its own page: what it answers, what is looked at, what you get, and what it costs.
-import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import "@/app/firm.css";
@@ -54,7 +53,7 @@ export default function OfferPage({ offer: o }: { offer: Offer }) {
           <h2 id="ask">{o.askTitle}</h2>
           <p>{o.ask}</p>
           <p><a className="firm-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-          <p><Link className="firm-more" href="/#work">See everything you can buy</Link></p>
+          <p><a className="firm-more" href="/#work">See everything you can buy</a></p>
         </div>
       </section>
     </div>

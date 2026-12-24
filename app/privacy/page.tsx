@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -37,7 +36,7 @@ export default function PrivacyPage() {
             <p className="text-firm-soft leading-relaxed">
               Takes, our Mac app, records and transcribes on your Mac and has no account or analytics. It uses the
               internet only to check for and download updates. The details are on the{' '}
-              <Link href="/takes/privacy/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes privacy page</Link>.
+              <a href="/takes/privacy/" className="text-firm-ink underline underline-offset-4 hover:no-underline">Takes privacy page</a>.
             </p>
           </div>
 
