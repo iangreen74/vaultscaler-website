@@ -1,23 +1,25 @@
-// Public studio facts, consumed by metadata across the website.
-// Keep game availability and links within Ian's approved public brief.
+// Public facts about VaultScaler, used across the website. Claim nothing here that is not true today.
 
 export const SITE = {
   name: "VaultScaler",
   url: "https://vaultscaler.com",
   email: "ian@vaultscaler.com",
-  title: "VaultScaler — independent game studio",
-  tagline: "Independent game studio.",
+  title: "VaultScaler — is your AI agent safe to switch on?",
+  tagline: "Is your AI agent safe to switch on?",
   description:
-    "VaultScaler is Ian Green’s independent game studio. Transmission, its first game, is a single-player, third-person horror shooter in development for PC.",
+    "VaultScaler is Ian Green’s one-person consultancy. It finds out what a company’s AI agent could break, puts limits around it, and proves that its changes can be undone.",
   keywords: [
     "VaultScaler",
-    "Transmission",
     "Ian Green",
-    "independent game studio",
-    "third-person horror shooter",
-    "single-player PC game",
+    "AI agent safety check",
+    "AI agent guardrails",
+    "AI agent audit",
+    "backup recovery test",
   ],
 };
+
+// Prices as offered on the homepage.
+export const OFFERS = { check: "$5,000", job: "About $15,000", recovery: "about $5,000" };
 
 // Transmission's website and resources are maintained separately and are out of scope.
 export const TRANSMISSION = {

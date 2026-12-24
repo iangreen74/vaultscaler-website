@@ -11,6 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        firm: { ink: "#161b45", soft: "#474d7c" }, // the consultancy pages
         // grounds (darkest -> a touch lighter for raised surfaces)
         ink: {
           DEFAULT: "#0a0a0b",
@@ -39,6 +40,7 @@ const config: Config = {
         },
       },
       fontFamily: {
+        firm: ["var(--font-firm-head)", "Arial Narrow", "sans-serif"],
         display: ["var(--font-display)", "Georgia", "Cambria", "Times New Roman", "serif"],
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         takes: ["Newsreader", "Georgia", "Cambria", "Times New Roman", "serif"],

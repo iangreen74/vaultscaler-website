@@ -1,44 +1,16 @@
-# VaultScaler — studio website
+# VaultScaler website
 
-The website for **VaultScaler**, an independent game studio founded by Ian Green.
-**Transmission** is its first game: a single-player, third-person horror shooter in
-development for PC, for adults 18+. This repository is a Next.js 16 static export,
-hosted on AWS S3 + CloudFront and shipped by push-to-deploy CI/CD.
+The website for **VaultScaler**, Ian Green's one-person consultancy. The homepage offers a
+fixed-price check that answers one question: is your AI agent safe to switch on? This
+repository is a Next.js 16 static export, hosted on AWS S3 + CloudFront and shipped by
+push-to-deploy CI/CD.
 
-## Website positioning and scope
-
-Ian's November 28, 2026 public website brief and his current explicit instructions
-are the authority for website messaging. They supersede the earlier software,
-consultancy and edge-computer-vision positioning in historical strategy documents
-and agent notes. Do not restore that positioning from an older source.
-
-- **VaultScaler** — an independent game studio. The homepage introduces the studio
-  and leads with Transmission.
-- **Transmission** — a single-player, third-person horror shooter in development
-  for PC. Ian creates and directs the game, writes its accompanying serialized novel
-  and composes the original music. The approved public link is
-  `https://transmissionlv.com`. Do not add unannounced availability, platform or
-  release claims, store links or a novel link.
-- **Takes** — its existing product, release notes, support and privacy routes remain
-  available, with an unobtrusive support link in the footer. Preserve the release and
-  download safeguards in `lib/site.ts`; do not infer that the product has shut down.
-- **Former consultancy pages** — retained as noindex notices directing visitors to
-  the studio's current work.
-
-**Transmission is a separate workstream.** Do not modify its repository, website,
-hosting, DNS, certificates or other resources from this task. Link to the approved
-site only. VaultScaler TLS and deployment repairs belong to Ian's separate local
-Codex session; this content update does not change deployment or infrastructure.
-
-## Public presentation
-
-Keep the site quiet, dark and exact. Use plain copy, readable type, restrained blue
-and warm accents, and static grain or abstract geometry. Use game imagery only when
-Ian supplies it. The current homepage contains no game images or animated effects.
-Describe visual textures without claiming a particular asset-production method.
-Do not add studio-location claims, production-tool details, story spoilers, private
-build information or unapproved links. "Adults 18+" describes the intended audience;
-it is not an ESRB, PEGI or other formal rating.
+- **Homepage** — the offers, prices, steps and common questions, with a small gate demonstration.
+- **Transmission** — Ian's video game has its own site, `https://transmissionlv.com`, maintained
+  elsewhere. Here it is one line in the footer.
+- **Takes** — its product, release notes, support and privacy routes stay available. Keep the
+  release and download safeguards in `lib/site.ts`.
+- **Pages from earlier offers** — kept as noindex notices that point to the homepage.
 
 ## Quick start
 
@@ -61,7 +33,7 @@ npx serve out/       # Serve the production build locally
 
 | Route | Description | Indexed |
 |-------|-------------|---------|
-| `/` | VaultScaler studio and Transmission | Yes |
+| `/` | The consultancy: offers, prices, questions | Yes |
 | `/takes/` | Takes product page | Yes |
 | `/takes/release-notes/` | Takes release notes | Yes |
 | `/takes/support/` | Takes support | Yes |
@@ -118,7 +90,7 @@ remote snapshot and live-content checks.
 ```
 app/
 ├── layout.tsx          # Root layout: nav, footer, Organization JSON-LD
-├── page.tsx            # Studio homepage and Transmission (/)
+├── page.tsx            # Homepage (/)
 ├── takes/             # Takes product, support, privacy, release notes
 ├── contact/page.tsx    # Contact
 ├── privacy/page.tsx    # Privacy notice
@@ -139,8 +111,8 @@ lib/
 
 ## SEO
 
-- Per-page metadata (title, description, Open Graph, Twitter Cards); the studio uses
-  a text-only social preview until approved game imagery is supplied
+- Per-page metadata (title, description, Open Graph, Twitter Cards); the social
+  preview is text only
 - JSON-LD structured data on every page
 - `robots.ts` + `sitemap.ts` for crawlers; retired consultancy pages are `noindex`
 - Canonical URLs on all pages

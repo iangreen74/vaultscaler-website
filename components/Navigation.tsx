@@ -6,8 +6,9 @@ import { trackNavClick } from '@/lib/analytics';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Transmission', href: '/#transmission' },
-  { label: 'The studio', href: '/#studio' },
+  { label: 'What you can buy', href: '/#work' },
+  { label: 'How it goes', href: '/#how' },
+  { label: 'Questions', href: '/#ask' },
   { label: 'Contact', href: '/contact/' },
 ] as const;
 
@@ -22,7 +23,7 @@ export default function Navigation() {
   return (
     <>
       <div aria-hidden className="h-20" />
-      <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 bg-ink/95 backdrop-blur-xl border-b border-line" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}>
+      <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 bg-[#1c2566]" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false); }}>
         <div className="studio-container">
           <div className="flex justify-between items-center h-20">
             <Link
@@ -41,7 +42,7 @@ export default function Navigation() {
                   key={l.href}
                   href={l.href}
                   onClick={() => trackNavClick(l.label)}
-                  className="whitespace-nowrap text-sm text-muted hover:text-bone transition-colors"
+                  className="whitespace-nowrap text-base text-white hover:underline underline-offset-4"
                 >
                   {l.label}
                 </Link>
@@ -51,7 +52,7 @@ export default function Navigation() {
 
             <button
               type="button"
-              className="md:hidden p-2 -mr-2 text-muted hover:text-bone"
+              className="md:hidden p-3 -mr-3 text-white"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -69,14 +70,14 @@ export default function Navigation() {
         </div>
 
         {open && (
-          <div id="mobile-navigation" className="md:hidden bg-ink border-t border-line">
+          <div id="mobile-navigation" className="md:hidden bg-[#1c2566] border-t border-white/20">
             <div className="px-5 py-3">
               {NAV_LINKS.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => onNav(l.label)}
-                  className="block px-1 py-3 text-base text-muted hover:text-bone border-b border-line/60 last:border-0"
+                  className="block px-1 py-3 text-base text-white hover:underline border-b border-white/20 last:border-0"
                 >
                   {l.label}
                 </Link>

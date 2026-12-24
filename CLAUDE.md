@@ -64,26 +64,21 @@ All agents follow these principles:
 
 ## Messaging
 
-**Current positioning: VaultScaler is an independent game studio founded by Ian Green.**
-Transmission is its first game and leads the homepage. It is a single-player,
-third-person horror shooter in development for PC, for adults 18+. Ian creates and
-directs the game, writes the accompanying serialized novel and composes its music.
+**Current positioning: VaultScaler is Ian Green's one-person consultancy.** It checks
+whether a company's AI agent is safe to switch on, puts limits around it, and proves
+that its changes can be undone. A backup recovery test is the second offer.
 
-Ian's November 28, 2026 public website brief and his current explicit direction take
-precedence for website messaging over earlier strategy documents or agent notes.
-Do not restore the retired consultancy, software-company or edge-CV positioning.
+Ian's decision of December 23, 2026 to point the website at the consultancy replaces the
+November 28 game-studio brief. Transmission is one line in the footer, linking to its own
+site. Do not put the game back on the homepage or restore the edge-CV positioning.
 
-Voice: short, plain, measured. Design: quiet near-black and greys, readable type,
-static grain, one blue and one restrained warm accent. Use only game images supplied
-by Ian. Do not imply handmade asset production, a cast, a crew or a large team.
-Do not publish production-tool details, an unconfirmed studio location, story
-spoilers, private development information or unapproved links. "Adults 18+" is an
-audience statement, not a formal content rating. Keep novel/store links, release
-availability and platform claims within explicit public approval.
+Voice: short, plain, measured. Say openly that there are no client stories yet, and that
+Maya and Larkspur Supply are invented. Never invent clients, results or credentials.
+Prices live in `lib/site.ts` (`OFFERS`).
 
 ### Preserved Takes pages
 
-Takes is no longer the studio's homepage feature or a main navigation item. Preserve
+Takes is not on the homepage or in the main navigation. Preserve
 its product, support, privacy and release-notes routes and footer support link.
 The following restrictions apply to **Takes**, not Transmission: never claim pricing,
 testimonials, customer numbers, hands-free use, flawless transcription, zero data
@@ -129,7 +124,7 @@ snapshot, and public-content checks still run during deployment. Do not weaken t
 **Next.js 16 static site** using App Router with `output: 'export'` for S3/CloudFront hosting.
 
 ### Key Configuration Files
-- `lib/site.ts` - Approved studio/game facts, contact details, metadata and Takes safeguards
+- `lib/site.ts` - Approved facts, prices, contact details, metadata and Takes safeguards
 - `next.config.js` - Static export, trailing slashes, unoptimized images
 - `tailwind.config.ts` - Shared dark/paper tokens and content paths
 
@@ -151,10 +146,10 @@ Root layout (`app/layout.tsx`) provides:
 
 ### Styling
 
-The studio uses near-black grounds, off-white type, static grain and abstract
-architectural geometry. `app/globals.css` contains the studio layout and its blue
-and warm accents. Shared dark and Takes paper tokens remain in `tailwind.config.ts`.
+The homepage is blue, yellow and white, set in Barlow, with one drawing of a robot at a
+gate (`components/GateScene.tsx`). Its styles are in `app/firm.css`, all under `.firm`.
+The contact, privacy and retired pages use the same colours on white. Takes keeps its paper theme.
 
 - Mobile-first responsive layouts with readable text and visible keyboard focus
-- No flashing, decorative motion or generated game imagery
+- The only motion is the robot and the gate, and it stops under reduced motion
 - Preserve Takes' existing paper theme and its scoped typography/accessibility styles
