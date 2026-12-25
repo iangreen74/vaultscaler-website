@@ -62,7 +62,7 @@ export default function Home() {
               <p>Your agent in daily use, over six to eight weeks. Limits on what it can touch, a record of everything it does, and a tested way to undo it.</p>
               <p>The price is fixed before work starts. Care afterwards is a monthly fee, and you can stop it.</p>
               <h3 className="firm-second">Recovery test, {OFFERS.recovery}</h3>
-              <p>You have backups. This proves whether they bring your systems back, how long that takes, and what to fix first. It is done by someone who has run recovery tests before.</p>
+              <p>You have backups. This proves whether they bring your systems back, how long that takes, and what to fix first. It is done by someone who has taken part in, and at times led, disaster recovery testing at remote sites, including ones cut off from the internet.</p>
               <p><a className="firm-more" href="/recovery-test/">What a recovery test proves</a></p>
             </article>
           </div>
