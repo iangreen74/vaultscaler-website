@@ -30,7 +30,7 @@ const offer: Offer = {
     "The written steps, corrected as they were tried",
     "A short list of what to fix, with the most urgent first",
   ],
-  limits: "The test covers one important system and never touches the live one. The exact price is fixed after a first call, before work starts. It is done by someone who has run recovery tests before. As a service it is new, and there are no client stories yet.",
+  limits: "The test covers one important system and never touches the live one. The exact price is fixed after a first call, before work starts. It is done by someone who has taken part in, and at times led, disaster recovery testing at remote sites, including ones cut off from the internet. As a service it is new, and there are no client stories yet.",
   askTitle: "Which system could you not work without?",
   ask: "Tell us that, where it runs, and when a backup of it was last restored. “Never” is a common answer and a useful one.",
 };
